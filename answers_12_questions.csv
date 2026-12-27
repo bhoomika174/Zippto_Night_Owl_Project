@@ -1,0 +1,13 @@
+question_no,business_question,answer,query_or_method
+1,Cleaned delivered orders (all 16 weeks),"316,981",delivered = status == DELIVERED; exclude test rows; deduplicate order_id; valid IST timestamp
+2,Net GMV by city since launch (ranked),"1. Bengaluru: ₹32,123,771.74 | 2. Mumbai: ₹29,164,027.49 | 3. Gurugram: ₹17,017,372.66 | 4. Hyderabad: ₹16,815,852.52","post.groupby(city_clean).agg(gmv=sum, refund_gmv=sum); net_gmv = gmv - refund_gmv; sort descending"
+3,Night orders share since launch,16.89%,100 * count(post orders where IST hour < 4) / count(all post-launch delivered orders)
+4,Average order value (GMV): night / day,Night ₹475.08; Day ₹575.30,groupby(period).gmv.sum() / groupby(period).order_id.nunique()
+5,On-time %: night / day,Night 80.31%; Day 66.58%,"100 * count(delivered_minutes <= promised_minutes) / delivered order count, by period"
+6,Contribution margin per order: night / day,Night ₹-21.52; Day ₹97.17,"sum(22%*(GMV-discount)+delivery_fee-rider_cost-packaging); night additionally subtract ₹2,300 for every enabled-store calendar night including zero-order nights; divide by period orders"
+7,City with most negative night CM per order,Hyderabad: ₹-52.14,city-level night CM = (night order contribution before fixed costs - all enabled store-night costs in city) / night orders
+8,Night repeat rate,85.72%,100 * customers with >=2 distinct night orders / customers with >=1 night order
+9,Refund rate: night / day,Night 2.72%; Day 1.81%,"100 * linked refunded GMV / original GMV, by original order period"
+10,Duplicate order rows removed,"3,702",raw.order_id.duplicated(keep='first').sum() before test filtering; app row preferred when duplicate exists
+11,Raw rows with UTC timestamps,"102,224","count raw created_at values ending in Z, before filtering or deduplication"
+12,Experiment: night orders per assigned user; lift,Free delivery 0.7467; Control 0.6501; Lift 14.85%,night orders by assigned customer / all users assigned to each arm since launch; lift = (free/control - 1)*100
