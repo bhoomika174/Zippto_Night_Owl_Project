@@ -1,0 +1,15 @@
+{
+  "raw_rows": 340249,
+  "raw_utc_rows": 102224,
+  "duplicate_order_rows_removed": 3702,
+  "cleaned_delivered_orders_all_weeks": 316981,
+  "delivered_orders_since_launch": 173726,
+  "night_orders_since_launch": 29343,
+  "day_orders_since_launch": 144383,
+  "night_store_nights_charged": 896,
+  "total_fixed_night_store_cost_inr": 2060800.0,
+  "night_cm_per_order_inr": -21.521774515216574,
+  "day_cm_per_order_inr": 97.17427785265578,
+  "night_repeat_rate_pct": 85.71587867975022,
+  "experiment_lift_pct": 14.854997818945147
+}
